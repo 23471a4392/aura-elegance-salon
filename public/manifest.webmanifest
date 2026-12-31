@@ -1,0 +1,16 @@
+{
+  "name": "Aura Elegance — Luxury Salon & Spa",
+  "short_name": "Aura Elegance",
+  "description": "Multi-branch luxury beauty parlour, clinical aesthetics, and bridal concierge management system.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#8C2D4A",
+  "icons": [
+    {
+      "src": "/icons.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
