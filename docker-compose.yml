@@ -1,0 +1,22 @@
+services:
+  aura-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5180:80"
+    restart: unless-stopped
+    depends_on:
+      - aura-api
+
+  aura-api:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "server/index.mjs"]
+    environment:
+      - AURA_API_PORT=8787
+    volumes:
+      - ./server:/app/server:ro
+    ports:
+      - "8787:8787"
+    restart: unless-stopped
