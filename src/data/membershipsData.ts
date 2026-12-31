@@ -1,0 +1,210 @@
+import { MembershipBenefit, MembershipTierName } from '../types/customer';
+
+export interface MembershipPlanDefinition {
+  tierName: MembershipTierName;
+  tagline: string;
+  annualFeeINR: number;
+  discountPercentage: number;
+  pointsMultiplier: number;
+  complimentaryBlowDrysPerYear: number;
+  freeServicesPerQuarter: string[];
+  welcomeGiftHamperValueINR: number;
+  priorityBooking: boolean;
+  dedicatedStylist: boolean;
+  privateSuiteGuaranteed: boolean;
+  benefits: MembershipBenefit[];
+  cardGradient: string;
+  badgeColor: string;
+}
+
+export const MEMBERSHIP_PLANS_DATA: MembershipPlanDefinition[] = [
+  {
+    tierName: 'Silver Sparkle',
+    tagline: 'Refined indulgence with guaranteed year-round privilege savings',
+    annualFeeINR: 4999,
+    discountPercentage: 10,
+    pointsMultiplier: 1.2,
+    complimentaryBlowDrysPerYear: 3,
+    freeServicesPerQuarter: ['Fruit Enzyme Clarifying Cleanup', 'Organic Eyebrow Architecture'],
+    welcomeGiftHamperValueINR: 1500,
+    priorityBooking: false,
+    dedicatedStylist: false,
+    privateSuiteGuaranteed: false,
+    cardGradient: 'from-slate-200 via-gray-100 to-zinc-300',
+    badgeColor: 'bg-zinc-100 text-zinc-800 border-zinc-300',
+    benefits: [
+      {
+        id: 'ben-sil-01',
+        title: '10% Flat Savings',
+        description: 'Enjoy 10% discount on all salon treatments and beauty services across every branch.',
+        discountPercentage: 10,
+        freeServicesPerQuarter: ['Fruit Enzyme Cleanup'],
+        complimentaryBlowDrys: 3,
+        priorityBooking: false,
+        dedicatedStylist: false,
+        welcomeGiftValue: 1500,
+      },
+      {
+        id: 'ben-sil-02',
+        title: '1.2x Loyalty Multiplier',
+        description: 'Earn 6 reward points for every ₹100 spent (standard is 5 points).',
+        discountPercentage: 0,
+        freeServicesPerQuarter: [],
+        complimentaryBlowDrys: 0,
+        priorityBooking: false,
+        dedicatedStylist: false,
+        welcomeGiftValue: 0,
+      },
+    ],
+  },
+  {
+    tierName: 'Gold Glamour',
+    tagline: 'Our most cherished signature tier with complimentary quarterly facials & priority slots',
+    annualFeeINR: 9999,
+    discountPercentage: 15,
+    pointsMultiplier: 1.5,
+    complimentaryBlowDrysPerYear: 6,
+    freeServicesPerQuarter: ['O3+ Radiance Cleanup', 'Dead Sea Salt Foot Pedicure', 'Kérastase Scalp Scrub'],
+    welcomeGiftHamperValueINR: 3500,
+    priorityBooking: true,
+    dedicatedStylist: true,
+    privateSuiteGuaranteed: false,
+    cardGradient: 'from-amber-200 via-yellow-100 to-amber-300',
+    badgeColor: 'bg-amber-50 text-amber-900 border-amber-300',
+    benefits: [
+      {
+        id: 'ben-gld-01',
+        title: '15% Flat Salon Privilege',
+        description: '15% discount across all hair, skin, waxing, laser, and boutique retail products.',
+        discountPercentage: 15,
+        freeServicesPerQuarter: ['O3+ Radiance Cleanup', 'Foot Pedicure'],
+        complimentaryBlowDrys: 6,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 3500,
+      },
+      {
+        id: 'ben-gld-02',
+        title: '1.5x Loyalty Multiplier',
+        description: 'Earn 7.5 reward points per ₹100 spent, redeemable directly as cash at billing.',
+        discountPercentage: 0,
+        freeServicesPerQuarter: [],
+        complimentaryBlowDrys: 0,
+        priorityBooking: true,
+        dedicatedStylist: false,
+        welcomeGiftValue: 0,
+      },
+      {
+        id: 'ben-gld-03',
+        title: 'Priority Weekend Bookings',
+        description: 'Access locked prime weekend 11 AM - 3 PM slots reserved exclusively for Gold members.',
+        discountPercentage: 0,
+        freeServicesPerQuarter: [],
+        complimentaryBlowDrys: 0,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 0,
+      },
+    ],
+  },
+  {
+    tierName: 'Platinum Prestige',
+    tagline: 'Haute couture wellness with complimentary HydraFacials & private suite priority',
+    annualFeeINR: 18999,
+    discountPercentage: 20,
+    pointsMultiplier: 1.8,
+    complimentaryBlowDrysPerYear: 12,
+    freeServicesPerQuarter: ['HydraFacial Signature Session', 'Kérastase Caviar Hair Spa', 'Russian Dry Gel Manicure'],
+    welcomeGiftHamperValueINR: 6500,
+    priorityBooking: true,
+    dedicatedStylist: true,
+    privateSuiteGuaranteed: true,
+    cardGradient: 'from-slate-300 via-stone-200 to-zinc-400',
+    badgeColor: 'bg-purple-50 text-purple-900 border-purple-300',
+    benefits: [
+      {
+        id: 'ben-plt-01',
+        title: '20% Prestige Savings',
+        description: '20% off all treatments, packages, laser reduction, and retail cosmetics.',
+        discountPercentage: 20,
+        freeServicesPerQuarter: ['HydraFacial Signature Session', 'Kérastase Caviar Hair Spa'],
+        complimentaryBlowDrys: 12,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 6500,
+      },
+      {
+        id: 'ben-plt-02',
+        title: '1.8x Accelerated Rewards',
+        description: 'Earn 9 reward points per ₹100 spent with zero expiration dates.',
+        discountPercentage: 0,
+        freeServicesPerQuarter: [],
+        complimentaryBlowDrys: 0,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 0,
+      },
+      {
+        id: 'ben-plt-03',
+        title: 'Complimentary Express Valet',
+        description: 'Dedicated concierge parking and private styling suite on every salon visit.',
+        discountPercentage: 0,
+        freeServicesPerQuarter: [],
+        complimentaryBlowDrys: 0,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 0,
+      },
+    ],
+  },
+  {
+    tierName: 'Diamond Imperial',
+    tagline: 'The ultimate royal beauty membership with unlimited blowouts & dedicated master directors',
+    annualFeeINR: 34999,
+    discountPercentage: 25,
+    pointsMultiplier: 2.0,
+    complimentaryBlowDrysPerYear: 52, // Unlimited weekly blowout
+    freeServicesPerQuarter: ['24K Gold Luxury Facial', 'HydraFacial Platinum MD', 'Olaplex Molecular Reconstruction', 'Dead Sea Basalt Pedicure'],
+    welcomeGiftHamperValueINR: 12000,
+    priorityBooking: true,
+    dedicatedStylist: true,
+    privateSuiteGuaranteed: true,
+    cardGradient: 'from-rose-200 via-purple-100 to-amber-200',
+    badgeColor: 'bg-[#8C2D4A]/10 text-[#8C2D4A] border-[#8C2D4A]/30',
+    benefits: [
+      {
+        id: 'ben-dia-01',
+        title: '25% Imperial Royal Savings',
+        description: 'Maximum privilege 25% discount across the entire salon portfolio and private bridal bookings.',
+        discountPercentage: 25,
+        freeServicesPerQuarter: ['24K Gold Luxury Facial', 'HydraFacial Platinum MD'],
+        complimentaryBlowDrys: 52,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 12000,
+      },
+      {
+        id: 'ben-dia-02',
+        title: '2.0x Double Loyalty Points',
+        description: 'Earn 10 points for every ₹100 spent (effective 10% instant cash back).',
+        discountPercentage: 0,
+        freeServicesPerQuarter: [],
+        complimentaryBlowDrys: 0,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 0,
+      },
+      {
+        id: 'ben-dia-03',
+        title: 'Unlimited Weekly Blowout Bar',
+        description: 'Walk in anytime for a complimentary wash, tension blowout, and Dyson styling.',
+        discountPercentage: 0,
+        freeServicesPerQuarter: [],
+        complimentaryBlowDrys: 52,
+        priorityBooking: true,
+        dedicatedStylist: true,
+        welcomeGiftValue: 0,
+      },
+    ],
+  },
+];
