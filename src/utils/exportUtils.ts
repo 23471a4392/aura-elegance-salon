@@ -1,8 +1,10 @@
 import { DetailedPOSInvoice } from '../types/billing';
+import { escapeHtml, sanitizeCsvCell } from '../security/sanitizer';
 import { formatINR } from './formatters';
 
 /**
- * Converts an array of objects into standard RFC-4180 CSV string format.
+ * Converts an array of objects into standard RFC-4180 CSV string format
+ * with formula-injection protection for spreadsheet exports.
  */
 export function exportToCsvString<T extends Record<string, any>>(
   data: T[],
@@ -10,13 +12,15 @@ export function exportToCsvString<T extends Record<string, any>>(
 ): string {
   if (!data || data.length === 0) return '';
 
-  const headers = columns.map((col) => `"${col.header.replace(/"/g, '""')}"`).join(',');
+  const headers = columns
+    .map((col) => `"${sanitizeCsvCell(col.header).replace(/"/g, '""')}"`)
+    .join(',');
   const rows = data.map((row) =>
     columns
       .map((col) => {
         const val = row[col.key];
         if (val === null || val === undefined) return '""';
-        const strVal = String(val).replace(/"/g, '""');
+        const strVal = sanitizeCsvCell(val).replace(/"/g, '""');
         return `"${strVal}"`;
       })
       .join(',')
@@ -56,8 +60,8 @@ export function printInvoiceDocument(invoice: DetailedPOSInvoice): void {
       <tr>
         <td style="padding: 8px; border-bottom: 1px solid #E8DFC8; text-align: center;">${idx + 1}</td>
         <td style="padding: 8px; border-bottom: 1px solid #E8DFC8;">
-          <strong>${item.name}</strong><br/>
-          <span style="font-size: 11px; color: #78716c;">SAC/HSN: ${item.hsnOrSacCode || '999721'} ${item.servicedBySpecialistName ? `| Specialist: ${item.servicedBySpecialistName}` : ''}</span>
+          <strong>${escapeHtml(item.name)}</strong><br/>
+          <span style="font-size: 11px; color: #78716c;">SAC/HSN: ${escapeHtml(item.hsnOrSacCode || '999721')} ${item.servicedBySpecialistName ? `| Specialist: ${escapeHtml(item.servicedBySpecialistName)}` : ''}</span>
         </td>
         <td style="padding: 8px; border-bottom: 1px solid #E8DFC8; text-align: center;">${item.quantity}</td>
         <td style="padding: 8px; border-bottom: 1px solid #E8DFC8; text-align: right;">${formatINR(item.unitPriceINR)}</td>
@@ -72,7 +76,7 @@ export function printInvoiceDocument(invoice: DetailedPOSInvoice): void {
     <!DOCTYPE html>
     <html>
       <head>
-        <title>Tax Invoice - ${invoice.invoiceNumber}</title>
+        <title>Tax Invoice - ${escapeHtml(invoice.invoiceNumber)}</title>
         <style>
           body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1c1917; padding: 40px; margin: 0; background: #fff; }
           .header { border-bottom: 2px solid #8C2D4A; padding-bottom: 20px; margin-bottom: 25px; display: flex; justify-content: space-between; }
@@ -94,28 +98,28 @@ export function printInvoiceDocument(invoice: DetailedPOSInvoice): void {
           <div>
             <div class="title">AURA ELEGANCE</div>
             <div class="subtitle">Luxury Beauty Parlour & Aesthetic Wellness Clinic</div>
-            <div class="subtitle">Branch: ${invoice.branchName} | GSTIN: ${invoice.branchGstin}</div>
+            <div class="subtitle">Branch: ${escapeHtml(invoice.branchName)} | GSTIN: ${escapeHtml(invoice.branchGstin)}</div>
           </div>
           <div style="text-align: right;">
             <div style="font-size: 18px; font-weight: bold; color: #1c1917;">TAX INVOICE</div>
-            <div style="font-size: 12px; color: #78716c;">Invoice No: <strong>${invoice.invoiceNumber}</strong></div>
-            <div style="font-size: 12px; color: #78716c;">Date: ${invoice.createdAt}</div>
-            <div style="font-size: 12px; color: #10b981; font-weight: bold;">Status: ${invoice.status.toUpperCase()}</div>
+            <div style="font-size: 12px; color: #78716c;">Invoice No: <strong>${escapeHtml(invoice.invoiceNumber)}</strong></div>
+            <div style="font-size: 12px; color: #78716c;">Date: ${escapeHtml(invoice.createdAt)}</div>
+            <div style="font-size: 12px; color: #10b981; font-weight: bold;">Status: ${escapeHtml(invoice.status.toUpperCase())}</div>
           </div>
         </div>
 
         <div class="grid">
           <div class="box">
             <h4>Billed To (Customer Details)</h4>
-            <strong>${invoice.customerName}</strong><br/>
-            Phone: ${invoice.customerPhone}<br/>
-            ${invoice.customerEmail ? `Email: ${invoice.customerEmail}<br/>` : ''}
-            ${invoice.customerGstin ? `Client GSTIN: ${invoice.customerGstin}<br/>` : ''}
-            Cashier: ${invoice.cashierStaffName}
+            <strong>${escapeHtml(invoice.customerName)}</strong><br/>
+            Phone: ${escapeHtml(invoice.customerPhone)}<br/>
+            ${invoice.customerEmail ? `Email: ${escapeHtml(invoice.customerEmail)}<br/>` : ''}
+            ${invoice.customerGstin ? `Client GSTIN: ${escapeHtml(invoice.customerGstin)}<br/>` : ''}
+            Cashier: ${escapeHtml(invoice.cashierStaffName)}
           </div>
           <div class="box">
             <h4>Salon Location & Facility</h4>
-            ${invoice.branchAddress}<br/>
+            ${escapeHtml(invoice.branchAddress)}<br/>
             Bengaluru, Karnataka, India<br/>
             Phone: +91 80 4122 8900 | contact@auraelegance.com<br/>
             SAC Code: 999721 (Beauty Services) | HSN: 3304 (Cosmetics)
