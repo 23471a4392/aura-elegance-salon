@@ -86,7 +86,33 @@ The application includes a **Top Simulator Bar** in the header allowing 1-click 
 
 ---
 
+## 🧪 Testing, API Server & Docker
+
+```bash
+# Run automated Vitest suite (unit, data integrity, UI & luxury suites)
+npm test
+
+# Type-check application
+npx tsc --noEmit -p tsconfig.app.json
+
+# Start optional local Node.js REST API (port 8787)
+npm run api
+
+# Launch full Docker stack (Web on 5180, API on 8787)
+docker compose up --build -d
+```
+
+Additional documentation:
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Layered system overview & module map.
+- [docs/API_AND_SECURITY.md](docs/API_AND_SECURITY.md) — WebCrypto PIN auth, XSS/CSV hardening, REST API endpoints.
+- [docs/TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) — Vitest pyramid & verification commands.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Localhost 5180, Docker, Makefile & CI template.
+- [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) — WCAG utilities, focus trap, i18n (EN/KN/HI).
+- [docs/DOMAIN_DATA_CATALOG.md](docs/DOMAIN_DATA_CATALOG.md) — Typed domain catalog reference.
+
+---
+
 ## 📦 Project Deliverables
 
 - `aura-elegance-salon.zip`: Complete downloadable archive of the codebase.
-- Local development server running on `http://localhost:5173`.
+- Local development server running on `http://localhost:5180`.
