@@ -104,16 +104,19 @@ export function computeMonthlyStaffPayroll(
   unpaidLeaveDays: number = 0,
   monthlyTargetINR: number = 150000
 ): StaffEarningsBreakdown {
-  const baseSalaryINR = staff.monthlySalaryINR || 28000;
+  const baseSalaryINR = Math.max(0, staff.monthlySalaryINR || 28000);
+  const safeServiceRev = Math.max(0, Number.isFinite(serviceRevenueINR) ? serviceRevenueINR : 0);
+  const safeRetailRev = Math.max(0, Number.isFinite(retailRevenueINR) ? retailRevenueINR : 0);
+  const safeUnpaidDays = Math.max(0, Number.isFinite(unpaidLeaveDays) ? unpaidLeaveDays : 0);
 
   const commissionResult = calculateTieredServiceCommission(
-    serviceRevenueINR,
+    safeServiceRev,
     staff.commissionTiers && staff.commissionTiers.length > 0 ? staff.commissionTiers : DEFAULT_COMMISSION_TIERS
   );
 
-  const retailSalesIncentiveINR = Math.round((retailRevenueINR * RETAIL_SALES_INCENTIVE_RATE) / 100);
+  const retailSalesIncentiveINR = Math.round((safeRetailRev * RETAIL_SALES_INCENTIVE_RATE) / 100);
 
-  const targetAchieved = serviceRevenueINR >= monthlyTargetINR;
+  const targetAchieved = safeServiceRev >= monthlyTargetINR;
   const targetBonusINR = targetAchieved ? 5000 : 0;
 
   const totalGrossEarningsINR = baseSalaryINR + commissionResult.totalCommissionINR + retailSalesIncentiveINR + targetBonusINR;
@@ -123,7 +126,7 @@ export function computeMonthlyStaffPayroll(
 
   // Unpaid leave deduction (base salary / 26 working days * unpaid days)
   const perDayBase = baseSalaryINR / 26;
-  const leaveDeductionsINR = Math.round(perDayBase * unpaidLeaveDays);
+  const leaveDeductionsINR = Math.round(perDayBase * safeUnpaidDays);
 
   const totalDeductionsINR = pfDeductionINR + professionalTaxINR + leaveDeductionsINR;
   const netPayableINR = Math.max(0, totalGrossEarningsINR - totalDeductionsINR);
@@ -133,10 +136,10 @@ export function computeMonthlyStaffPayroll(
     staffName: staff.name,
     designation: staff.designation,
     baseSalaryINR,
-    monthlyServiceRevenueINR: serviceRevenueINR,
+    monthlyServiceRevenueINR: safeServiceRev,
     effectiveCommissionRatePercentage: commissionResult.effectiveRatePercentage,
     serviceCommissionINR: commissionResult.totalCommissionINR,
-    retailSalesRevenueINR: retailRevenueINR,
+    retailSalesRevenueINR: safeRetailRev,
     retailIncentivePercentage: RETAIL_SALES_INCENTIVE_RATE,
     retailSalesIncentiveINR,
     targetRevenueINR: monthlyTargetINR,
@@ -205,7 +208,7 @@ export function generateStaffMonthlyPaySlip(
     staffOrEarnings,
     serviceRevenueINR,
     retailRevenueINR,
-    0,
+    Math.max(0, unpaidLeaveDaysOrCompleted),
     monthlyTargetINR
   );
 
