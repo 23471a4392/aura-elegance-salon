@@ -153,6 +153,13 @@ export function validateTreatmentSafetyPrerequisites(
   blockingReason?: string;
   warningNotice?: string;
 } {
+  if (contraindicationsList.length > 0) {
+    return {
+      isSafeToProceed: false,
+      blockingReason: `Active clinical contraindication(s): ${contraindicationsList.join(', ')}. Dermatologist clearance required before proceeding.`,
+    };
+  }
+
   if (requiresPatchTest && !patchTestCompleted) {
     return {
       isSafeToProceed: false,
